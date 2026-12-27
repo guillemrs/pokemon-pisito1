@@ -1,0 +1,378 @@
+/* Piel visual estilo Pokémon Añil (Eric Lostie / 5.ª generación NDS):
+   azul añil profundo, trama diagonal BW2, marcos biselados nítidos, cajas de diálogo con retrato,
+   pantalla de equipo añil-esmeralda con barras PS/EXP, Pokédex carmesí y HUD de combate de 5.ª generación. */
+:root{
+  --ink:#131b31;--anil:#1b2c58;--anil2:#294482;--cobalt:#4a86e8;--sky:#88beff;--gold:#f4c94e;--gold2:#ffe894;
+  --paper:#f6f9fe;--paper2:#e4ecf8;--crimson:#d9443e;--emerald:#34b862;--slate:#556586;
+  --hatch:repeating-linear-gradient(-45deg,rgba(255,255,255,.045) 0 6px,transparent 6px 12px);
+}
+
+/* Superficies NDS / Pokémon Añil */
+.btn,.icon,.badge,.panel,.entry,.talk,.choice,#toast,.who{
+  background:linear-gradient(180deg,var(--paper) 0%,var(--paper2) 100%);
+  color:var(--ink);
+  border:3px solid var(--anil);
+  border-radius:10px;
+  box-shadow:0 0 0 2px #0c1224,inset 0 2px 0 #ffffff,0 5px 14px rgba(10,16,36,.42);
+  clip-path:none;text-shadow:none;
+}
+.panel:before,.panel:after,.talk:before,.talk:after{display:none}
+.panel{padding:24px 30px;background:linear-gradient(180deg,#f7faff 0%,#e5edf9 100%);border:4px solid var(--anil2)}
+.panel .header{border-bottom:3px solid #c5d4ec;padding-bottom:10px;margin-bottom:4px}
+.panel h2,.panel h3{color:var(--anil);letter-spacing:.02em}
+.panel small,.dim,.tiny,.entry small,.choice small{color:var(--slate)}
+#ui b,#modal b{color:#21428c}
+
+/* Botones y foco con acento cobalto/oro */
+.btn,.icon{transition:transform .08s ease,filter .1s ease,border-color .1s ease}
+.btn:hover,.icon:hover,.choice:hover,.entry:hover{background:linear-gradient(180deg,#ffffff 0%,#dce9ff 100%);color:var(--ink);border-color:var(--cobalt)}
+.choice:focus-visible,.menu .btn:focus-visible,.entry:focus-visible,.icon:focus-visible,.btn:focus-visible{
+  outline:none;border-color:var(--cobalt);
+  box-shadow:0 0 0 2px #0c1224,0 0 0 5px var(--gold),inset 0 2px 0 #fff;
+}
+.gold,.choice.gold{
+  background:linear-gradient(180deg,#ffe074 0%,#f0b630 100%)!important;
+  color:#1c1624!important;border-color:#5a3b0c!important;
+  box-shadow:0 0 0 2px #0c1224,inset 0 2px 0 #fff4c2,0 5px 14px rgba(10,16,36,.45)!important;
+}
+.gold:hover,.choice.gold:hover{filter:brightness(1.07)}
+.choice,.menu .btn,.legend .btn,.panel>.btn{padding-left:42px;position:relative}
+.choice:before,.menu .btn:before,.legend .btn:before{
+  content:"";position:absolute;left:15px;top:50%;width:14px;height:18px;margin-top:-9px;
+  background:var(--cobalt);
+  clip-path:polygon(0 0,30% 0,100% 50%,30% 100%,0 100%,45% 50%);
+  opacity:0;transition:opacity .08s;
+}
+.choice:hover:before,.choice:focus-visible:before,.menu .btn:hover:before,.menu .btn:focus-visible:before,.legend .btn:hover:before,.legend .btn:focus-visible:before{opacity:1}
+
+/* Banner de zona estilo Pokémon Añil / BW2 (esquina superior izquierda) */
+.location.badge{
+  background:var(--hatch),linear-gradient(180deg,#274284 0%,#15244c 100%);
+  color:#f8fbff;border:3px solid #88beff;border-radius:10px 22px 22px 10px;
+  box-shadow:0 0 0 2px #0b1224,inset 0 1px 0 rgba(255,255,255,.38),inset 5px 0 0 var(--gold),0 6px 16px rgba(8,14,32,.55);
+  padding:8px 24px 8px 18px;
+}
+.location b{color:#ffffff!important;text-shadow:0 2px 0 #0c1428;font-size:31px}
+.location small{color:#a8ceff!important;font-size:21px;letter-spacing:.03em}
+.location svg{color:var(--gold)}
+
+/* Mini HUD de equipo (6 Pokéballs) bajo el banner */
+.party-hud{
+  position:absolute;left:22px;top:92px;display:flex;gap:6px;padding:5px 11px;
+  background:rgba(16,28,60,.86);border:2px solid #638fd6;border-radius:99px;
+  box-shadow:0 0 0 2px rgba(8,14,32,.55),0 3px 10px rgba(8,14,32,.45);pointer-events:none;
+}
+.party-hud[hidden]{display:none}
+.party-hud i{width:13px;height:13px;border-radius:50%;display:block;border:2px solid #0b1224}
+.party-hud i.ok{background:linear-gradient(180deg,#f05548 0 46%,#131b31 46% 56%,#f5f8fd 56%)}
+.party-hud i.ko{background:#66708a}
+.party-hud i.empty{background:rgba(255,255,255,.16);border-color:rgba(136,190,255,.35)}
+
+.toolbar .icon{background:linear-gradient(180deg,#26407e 0%,#15244a 100%);color:#f2f7ff;border-color:#78aef8}
+.toolbar .icon:hover{background:linear-gradient(180deg,#3354a3 0%,#1e3366 100%);border-color:var(--gold)}
+.menu svg,.list svg,.more{color:var(--cobalt)}
+
+/* Caja de diálogo estilo Pokémon Añil con retrato de busto */
+.shade{background:rgba(10,16,36,.55)}
+.shade.speaking{background:none;padding:0 20px 14px}
+.talk{
+  width:min(1040px,100%);min-height:152px;padding:26px 64px 20px 30px;font-size:34px;line-height:1.12;
+  align-items:center;gap:22px;border:4px solid var(--anil2);border-radius:14px;
+  background:linear-gradient(180deg,#fcfdff 0%,#eaf1fc 100%);
+  box-shadow:0 0 0 3px #0c1326,inset 0 0 0 3px #ffffff,inset 0 0 0 5px #b7cbe8,0 10px 26px rgba(8,14,32,.55);
+}
+.talk.has-port{padding-left:22px}
+.talk .portrait{
+  flex:0 0 96px;width:96px;height:96px;image-rendering:pixelated;border-radius:10px;
+  background:radial-gradient(circle at 50% 35%,#3c62b4 0%,#192954 100%);
+  border:3px solid var(--anil);box-shadow:inset 0 0 0 2px #88beff,0 3px 8px rgba(10,16,36,.35);
+}
+.talk .portrait[hidden]{display:none}
+.talk .dlg-text{flex:1;text-align:left;color:var(--ink);text-shadow:1px 1px 0 rgba(180,198,228,.7)}
+.who{
+  top:-36px;left:22px;padding:4px 22px 5px;font-size:29px;border-radius:10px 10px 4px 4px;
+  background:var(--hatch),linear-gradient(180deg,#2e4f98 0%,#192d5e 100%);color:#ffffff;
+  border:3px solid #88beff;box-shadow:0 0 0 2px #0b1224,0 4px 10px rgba(8,14,32,.4);
+}
+.more{color:var(--crimson);right:22px;bottom:16px}
+.workshop .talk{bottom:10px;width:min(980px,96%)}
+
+/* Menú de pausa lateral idéntico a interfazañil.png:
+   panel gris oscuro translúcido con doble borde blanco/gris, iconos en gris que se iluminan a color al seleccionar y marco naranja vivo */
+.shade.side{justify-content:flex-end;align-items:flex-start;padding:12px 14px;background:none}
+.side .panel{
+  min-width:292px;gap:0;padding:10px 8px;
+  background:rgba(36,38,46,.88);
+  border:4px solid #f4f6fc;border-radius:10px;color:#ffffff;
+  box-shadow:0 0 0 3px #1c1e26,inset 0 0 0 3px #7a7e8c,0 8px 22px rgba(8,10,18,.5);
+}
+.side .panel .header{display:none}
+.side .menu{grid-template-columns:1fr;gap:4px}
+.side .menu .btn{
+  border:4px solid transparent;border-radius:7px;min-height:52px;padding:4px 16px 4px 14px;
+  font-size:32px;gap:14px;justify-content:flex-start;
+  background:transparent;color:#f4f6fc;box-shadow:none;
+  text-shadow:2px 2px 0 #14161e;
+}
+.side .menu .btn:before{display:none}
+.side .menu .btn svg.mico{
+  width:38px;height:38px;flex:none;image-rendering:pixelated;
+  filter:grayscale(1) brightness(1.15) contrast(.92) drop-shadow(0 2px 0 rgba(10,12,18,.55));
+  transition:filter .08s ease,transform .08s ease;
+}
+.side .menu .btn:hover,.side .menu .btn:focus-visible{
+  background:rgba(255,116,24,.12);color:#ffffff;
+  border-color:#ff7418;
+  box-shadow:inset 0 0 0 1px rgba(255,196,130,.55);
+}
+.side .menu .btn:hover svg.mico,.side .menu .btn:focus-visible svg.mico{
+  filter:drop-shadow(0 2px 0 rgba(10,12,18,.65));
+  transform:scale(1.06);
+}
+
+.key{border:2px solid var(--anil);border-radius:6px;box-shadow:none;color:var(--ink);background:linear-gradient(180deg,#ffe484,#f0bc38)}
+.notes>div{border-left:5px solid var(--cobalt);background:rgba(255,255,255,.68);padding:8px 12px;border-radius:0 8px 8px 0}
+
+/* Pokédex estilo Pokémon Añil / Gen 5 con marco carmesí y lente cian */
+.panel.dex-screen{
+  padding-top:0;overflow:hidden;border-color:#781826;
+  background:linear-gradient(180deg,#eef3fc 0%,#dce6f6 100%);
+}
+.panel.dex-screen .header{
+  margin:0 -30px 4px;padding:16px 30px 14px 72px;position:relative;
+  background:var(--hatch),linear-gradient(180deg,#d83a48 0%,#9e1d2c 100%);
+  border-bottom:4px solid #161d34;
+}
+.panel.dex-screen .header:before{
+  content:"";position:absolute;left:22px;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;
+  background:radial-gradient(circle at 35% 32%,#e4ffff 0%,#44d8ff 42%,#1478b8 100%);
+  border:3px solid #f4f8ff;box-shadow:0 0 0 2px #141c34,0 0 10px rgba(80,224,255,.65);
+}
+.panel.dex-screen h2{color:#ffffff;text-shadow:0 2px 0 #4d0d16}
+.panel.dex-screen .header .icon{background:linear-gradient(180deg,#2c447e,#18274d);color:#fff;border-color:#98c4ff}
+.dex-list{gap:10px}
+.dex-row{display:flex;align-items:center;gap:14px;border-left:5px solid #96aac8!important;padding:8px 12px!important}
+.dex-row.seen{border-left-color:var(--cobalt)!important;background:linear-gradient(90deg,#ffffff 0%,#eef4fc 100%)!important}
+.dex-row canvas,.dex-q{
+  flex:0 0 64px;width:64px;height:64px;image-rendering:pixelated;border-radius:8px;
+  background:radial-gradient(circle,#dce8fb 0%,#b8cde9 100%);border:2px solid #8ea8cf;
+}
+.dex-q{display:grid;place-items:center;font-size:36px;color:#6c80a0;background:#dce4f2}
+.dex-body{flex:1;min-width:0}
+.dex-body p{font-size:23px;line-height:1.12;margin-top:3px;color:#2c3954}
+.dex-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.dex-head .got{font-style:normal;font-size:20px;color:#1d8a46;margin-left:auto}
+
+/* Pantalla de Equipo idéntica a Pokémon Añil (cuadrícula morado-añil, tarjetas verde esmeralda,
+   esquina redondeada en el líder, marco rojo escarlata de selección, caja gris inferior y botón azul SALIR) */
+.panel.party-screen{
+  padding:16px 22px 14px;gap:12px;
+  background:
+    linear-gradient(90deg,rgba(48,18,76,.35) 2px,transparent 2px) 0 0/32px 32px,
+    linear-gradient(rgba(48,18,76,.35) 2px,transparent 2px) 0 0/32px 32px,
+    #683898;
+  border:4px solid #221438;border-radius:10px;color:#fff;
+  box-shadow:0 0 0 3px #0c0a14,0 12px 32px rgba(8,8,20,.68);
+}
+.panel.party-screen .header{display:none}
+.crew{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;padding:4px 2px 12px;align-items:start}
+.crew .entry{
+  position:relative;overflow:visible;min-height:112px;
+  display:grid;grid-template-columns:96px 1fr;grid-template-rows:auto auto auto;
+  align-items:center;justify-items:stretch;text-align:left;
+  gap:2px 10px;padding:7px 14px 7px 10px;
+  background:linear-gradient(180deg,#20a44e 0%,#188c42 100%);
+  border:4px solid #16241c;border-radius:10px;color:#fff;
+  box-shadow:inset 3px 3px 0 #70e086,inset -3px -3px 0 #0e5e2c,0 4px 0 rgba(12,10,24,.45);
+}
+.crew .entry:nth-child(even){transform:translateY(10px)}
+.crew .entry.lead{border-radius:46px 10px 10px 46px;padding-left:16px}
+.crew .entry:hover,.crew .entry:focus-visible{
+  background:linear-gradient(180deg,#24b456 0%,#1a9848 100%);
+  border-color:#f81c24;color:#fff;
+  box-shadow:0 0 0 3px #f81c24,inset 3px 3px 0 #8cf09c,inset -3px -3px 0 #0e5e2c,0 5px 14px rgba(248,28,36,.4);
+}
+.crew .entry.fainted{
+  background:linear-gradient(180deg,#b03646 0%,#882434 100%);border-color:#281018;
+  box-shadow:inset 3px 3px 0 #e87c88,inset -3px -3px 0 #581420,0 4px 0 rgba(12,10,24,.45);
+}
+.crew .entry.fainted:hover,.crew .entry.fainted:focus-visible{
+  background:linear-gradient(180deg,#c23c4e 0%,#962a3a 100%);border-color:#f81c24;
+}
+.crew .entry .pball{
+  position:absolute;left:8px;top:6px;width:62px;height:62px;border-radius:50%;pointer-events:none;
+  background:
+    radial-gradient(circle,#f4f6fc 0 6px,#1c1c24 6px 10px,transparent 10px),
+    linear-gradient(180deg,#d84848 0 46%,#1c1c24 46% 54%,#e8ecf4 54% 100%);
+  border:3px solid #1c1c24;opacity:.75;z-index:0;
+}
+.crew .entry.lead .pball{
+  background:
+    radial-gradient(circle,#f4f6fc 0 6px,#3a3c48 6px 10px,transparent 10px),
+    linear-gradient(180deg,#b4b8c8 0 46%,#3a3c48 46% 54%,#e8ecf4 54% 100%);
+  border-color:#3a3c48;
+}
+.crew .entry canvas{
+  position:relative;z-index:1;width:78px!important;height:78px!important;
+  grid-column:1;grid-row:1/3;justify-self:center;margin:0;
+  background:none;border:0;filter:drop-shadow(0 2px 0 rgba(10,16,24,.55));
+}
+.crew .entry .plv{
+  position:relative;z-index:1;grid-column:1;grid-row:3;justify-self:center;
+  font-size:25px;line-height:1;color:#fff;
+  text-shadow:-2px 0 #141820,2px 0 #141820,0 -2px #141820,0 2px #141820,2px 2px #141820;
+}
+.crew .entry .phead{
+  grid-column:2;grid-row:1;display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;
+}
+.crew .entry .phead b{
+  color:#fff!important;font-size:28px;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  text-shadow:-2px 0 #141820,2px 0 #141820,0 -2px #141820,0 2px #141820,2px 2px #141820;
+}
+.crew .entry .ptypes{display:flex;gap:4px;flex-shrink:0}
+.crew .entry .ty{font-size:15px;padding:2px 6px 3px}
+.mbars{grid-column:2;grid-row:2;width:100%;display:flex;flex-direction:column;gap:3px;margin:2px 0}
+.mhp-row{display:flex;align-items:center;gap:4px;width:100%;background:#14161c;border:2px solid #0c0e14;border-radius:6px;padding:2px 4px}
+.mhp-row .hp-lbl{font-size:15px;padding:0 4px;border-radius:3px;background:none;color:#f8b420;text-shadow:1px 1px #000}
+.mhp{flex:1;height:10px;background:#3a4248;border:1px solid #0a0c10;border-radius:4px;overflow:hidden}
+.mhp i{display:block;height:100%;background:linear-gradient(#78f48c 0 48%,#22cc4c 48%)}
+.mhp.mid i{background:linear-gradient(#ffe678 0 48%,#e8a61c 48%)}
+.mhp.low i{background:linear-gradient(#ff8e7a 0 48%,#e03428 48%)}
+.mxp{height:4px;width:100%;background:#142820;border-radius:2px;overflow:hidden}
+.mxp i{display:block;height:100%;background:linear-gradient(90deg,#38a8ff,#84e4ff)}
+.crew .entry .pfoot{
+  grid-column:2;grid-row:3;display:flex;align-items:center;gap:8px;min-width:0;
+}
+.crew .entry .pfoot small{
+  flex:1;font-size:18px;line-height:1;color:#dcffe6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  text-shadow:1px 1px #0d3a1e;max-width:none;
+}
+.crew .entry .php{
+  font-size:26px;line-height:1;color:#fff;white-space:nowrap;
+  text-shadow:-2px 0 #141820,2px 0 #141820,0 -2px #141820,0 2px #141820,2px 2px #141820;
+}
+.crew .entry .ebadge{
+  display:grid;place-items:center;width:22px;height:22px;border-radius:4px;font-size:18px;line-height:1;
+  background:linear-gradient(180deg,#2c6ce0,#143ea8);color:#fff;border:2px solid #f4f8ff;
+  box-shadow:0 0 0 1px #101624;flex-shrink:0;
+}
+.party-bar{display:flex;align-items:stretch;gap:14px;margin-top:4px}
+.party-msg{
+  flex:1;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 20px;font-size:30px;line-height:1.05;color:#fff;
+  background:#363844;border:4px solid #f4f6fc;border-radius:6px;
+  box-shadow:0 0 0 3px #141620,inset 0 0 0 3px #7e8296;
+  text-shadow:2px 2px #141620;
+}
+.party-msg small{font-size:22px;color:#d2daf0;text-shadow:1px 1px #141620}
+.party-exit{
+  min-width:170px;padding:8px 24px;font-size:34px;line-height:1;color:#fff;
+  background:linear-gradient(180deg,#3c92ff 0 46%,#185ed8 46% 100%);
+  border:4px solid #102048;border-radius:10px;
+  box-shadow:inset 0 3px 0 #94ceff,inset 0 -3px 0 #0c3688,0 0 0 2px #0c1020;
+  text-shadow:-2px 0 #0c1c40,2px 0 #0c1c40,0 -2px #0c1c40,0 2px #0c1c40;
+}
+.party-exit:hover,.party-exit:focus-visible{filter:brightness(1.12);border-color:#fff;box-shadow:0 0 0 3px #f81c24,inset 0 3px 0 #b8e0ff}
+
+/* Portada Edición Añil */
+h1{
+  color:#ffea8a;-webkit-text-stroke:8px #101b3a;
+  text-shadow:0 7px 0 #091026,0 0 30px rgba(74,134,232,.8);
+  letter-spacing:.04em;
+}
+.chapter{filter:drop-shadow(0 8px 18px rgba(8,14,32,.65))}
+.ornament{color:#e6f0ff;text-shadow:0 3px 0 #0c1428;letter-spacing:.26em}
+.ornament:before,.ornament:after{background:linear-gradient(90deg,transparent,var(--cobalt),var(--gold));clip-path:none;height:4px;border-radius:2px}
+.start .secondary{
+  color:#e8f2ff;text-shadow:0 2px 0 #0c1428;background:rgba(16,28,60,.75);
+  border:2px solid #78aef8;border-radius:10px;padding:8px 22px;
+}
+.start .secondary:hover{background:rgba(36,60,120,.9);border-color:var(--gold)}
+.start .gold{font-size:40px;padding:12px 34px}
+.pad{background:none}.pad div{background:rgba(24,42,88,.84);border:3px solid #88beff;border-radius:10px;color:#fff}.pad div.on{background:var(--gold);color:var(--ink)}
+#action{background:linear-gradient(180deg,#ef5a48,#c43028);border:4px solid #101930;box-shadow:inset 0 2px 0 #ff9c8e,0 4px 10px rgba(8,14,32,.5);color:#fff}
+.spot i{background:var(--gold);border-color:var(--anil);box-shadow:0 0 0 4px #ffffff}
+#toast{
+  top:18px;bottom:auto;background:var(--hatch),linear-gradient(180deg,#253e7a,#15244a);color:#fff;
+  border:3px solid var(--gold);box-shadow:0 0 0 2px #0b1224,0 6px 16px rgba(8,14,32,.5);
+}
+
+/* ── Combate estilo Pokémon Añil / 5.ª generación NDS ── */
+.cb,.cb.in{background:#121b32;color:#f8fbff}
+.cb-bg{display:none}
+.cb-plate{
+  width:438px;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;
+  padding:11px 42px 13px 22px;color:#f8fbff;
+  isolation:isolate;filter:drop-shadow(0 6px 8px rgba(8,14,32,.58));
+}
+.cb-plate:before,.cb-plate:after{
+  content:"";position:absolute;inset:0;z-index:-2;
+  background:linear-gradient(180deg,#b4d6ff 0%,#4b7fd6 100%);
+  clip-path:polygon(0 0,100% 0,calc(100% - 28px) 100%,0 100%);
+}
+.cb-plate:after{
+  inset:3px 6px 3px 0;z-index:-1;
+  background:var(--hatch),linear-gradient(180deg,#273b6c 0 48%,#172446 48%);
+}
+.cb-plate.foe{left:0;top:22px}
+.cb-plate.me{right:0;top:300px;padding:11px 22px 11px 44px}
+.cb-plate.me:before{clip-path:polygon(28px 0,100% 0,100% 100%,0 100%)}
+.cb-plate.me:after{inset:3px 0 3px 6px;clip-path:polygon(28px 0,100% 0,100% 100%,0 100%)}
+#ui .cb b,.cb .nm b{color:#fff}
+.cb-plate .nm{text-shadow:0 2px 0 #0b1224;font-size:33px}
+.cb-plate .nm span{color:var(--gold2);font-size:28px}
+.hp-wrap{flex:1;display:flex;align-items:center;gap:5px;background:#0e1528;border:2px solid #080d1a;border-radius:10px;padding:2px 4px 2px 5px;box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
+.hp-lbl{font-size:16px;line-height:1;padding:2px 5px;border-radius:5px;background:linear-gradient(180deg,#ffe070,#e8a620);color:#141a2b;font-weight:700;letter-spacing:.03em;text-shadow:none}
+.cb .hp{flex:1;height:13px;border:2px solid #0b1224;border-radius:7px;background:#354366;overflow:hidden}
+.cb .hp i{background:linear-gradient(180deg,#8af59a 0 46%,#2bc458 46%)}
+.cb .hp.mid i{background:linear-gradient(180deg,#ffea84 0 46%,#eead20 46%)}
+.cb .hp.low i{background:linear-gradient(180deg,#ff9480 0 46%,#e03828 46%)}
+.cb-plate .num{font-size:27px;color:#e6f0ff;text-shadow:0 2px 0 #0b1224;margin-top:5px}
+.xp-row{display:flex;align-items:center;gap:6px;margin-top:4px}
+.xp-lbl{font-size:15px;line-height:1;color:#7ed0ff;letter-spacing:.06em;text-shadow:0 1px 0 #0b1224}
+.cb .xp{flex:1;height:7px;margin-top:0;border-radius:4px;background:#0d152a;overflow:hidden;border:1px solid #4868a8}
+.cb .xp i{background:linear-gradient(90deg,#38a0ff,#7ee0ff)}
+.cb-plate em{border-radius:5px;background:#e05030;color:#fff;font-size:18px;padding:2px 7px}
+.cb-plate em.par{background:#d4a216}.cb-plate em.env{background:#9b4ab5}.cb-plate em.dor{background:#66789c}.cb-plate em.con{background:#48b0d8}
+.ty{border-radius:5px;text-shadow:0 1px 1px #0008;padding:3px 9px 4px;border:1px solid rgba(255,255,255,.3)}
+.dots u{border-radius:50%;background:linear-gradient(180deg,#f05040 0 46%,#0d152a 46% 56%,#f8fbff 56%);border:2px solid #0d152a}
+.dots u.ko{background:#4d5a78}
+
+.cb-box{
+  height:154px;border:0;border-top:4px solid #88beff;
+  box-shadow:inset 0 4px 0 #0d152a,0 -6px 18px rgba(8,14,32,.55);
+  background:var(--hatch),linear-gradient(180deg,#243866 0%,#131f3c 100%);color:#f8fbff;padding:16px 26px;
+}
+.cb-box p{color:#fff;text-shadow:0 2px 0 #0b1224;font-size:36px}
+.cb.ask .cb-box p{font-size:29px}
+.cb.ask .cb-menu{border:0;padding:0;gap:9px 12px}
+.cb-menu button,.cb-menu button:hover,.cb-menu button:focus-visible{
+  border:3px solid #0d152a;border-radius:12px;color:#fff;padding:3px 16px;text-shadow:0 2px 0 #0007;
+  background:linear-gradient(180deg,rgba(255,255,255,.28) 0 46%,rgba(0,0,0,.08) 46%) var(--k,#486094);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 3px 8px rgba(8,14,32,.35);
+}
+.cb-menu button:before{display:none}
+.cb-menu button:hover,.cb-menu button:focus-visible{border-color:#fff;box-shadow:0 0 0 3px var(--gold),0 4px 12px rgba(8,14,32,.45);filter:brightness(1.1)}
+.cb-menu b,.cb-menu .main b,.cb-menu.cmd b{color:#fff!important}.cb-menu.cmd button{text-align:center}
+.cb-menu.cmd button b{font-size:38px;text-transform:uppercase;letter-spacing:.03em}
+.cb-menu small,.cb-menu .mv small{color:#fff;background:none;padding:0;margin:0}
+.cb-menu .mega{background:linear-gradient(110deg,#e05898,#e8b43c,#3eb8a8,#4e6cf0)!important}
+.cb-menu .mega.on{box-shadow:0 0 0 3px #fff,0 0 16px var(--gold)}
+.cb-menu.moves .mv{display:grid;grid-template-columns:1fr auto;align-content:center;gap:2px 8px}
+.cb-menu.moves .mv b{grid-column:1/3;font-size:26px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.cb-menu.moves .mv .cat{font-size:15px;padding:1px 7px 2px;border-radius:5px;border:1px solid rgba(255,255,255,.42);letter-spacing:.04em}
+.cb-menu.moves .mv .cat.ph{background:linear-gradient(180deg,#e85838,#b22c1c)}
+.cb-menu.moves .mv .cat.sp{background:linear-gradient(180deg,#4878e0,#2846a0)}
+.cb-menu.moves .mv .cat.st{background:linear-gradient(180deg,#707c96,#485268)}
+.cb-menu.moves .mv i{position:static;font-size:19px}
+.cb-menu.moves .mv i.pp-low{color:#ffe678}
+.cb-menu.moves .mv i.pp-zero{color:#ff8a80}
+.cb-menu.moves .mv small{font-size:19px}
+
+/* Presentación VS estilo Pokémon Añil */
+.cb-vs{position:absolute;inset:0 0 154px;overflow:hidden;background:rgba(12,20,46,.9);animation:vsin .25s}
+.cb-vs i{position:absolute;left:0;right:0;top:26%;height:48%;background:repeating-linear-gradient(100deg,#1f3c88 0 58px,#2f56b8 58px 116px);border:solid #9dc8ff;border-width:5px 0;animation:vsrun 1.7s linear;box-shadow:0 0 28px rgba(74,134,232,.55)}
+.cb-vs canvas{position:absolute!important;inset:auto 8% 26% auto!important;width:576px!important;height:528px!important;image-rendering:pixelated;clip-path:inset(0 0 48% 0);bottom:calc(26% - 247px)!important;animation:vsl .45s ease-out}
+.cb-vs span{position:absolute;left:7%;top:42%;font-size:60px;color:#fff;text-shadow:0 4px 0 #0b1224;animation:vsr .45s ease-out}
+.cb-vs b{position:absolute;left:46%;top:36%;font-size:104px;color:var(--gold)!important;text-shadow:0 6px 0 #0b1224;transform:rotate(-8deg)}
+@keyframes vsin{from{opacity:0}}@keyframes vsrun{from{background-position:-232px}to{background-position:0}}@keyframes vsl{from{transform:translateX(120%)}}@keyframes vsr{from{transform:translateX(-120%)}}

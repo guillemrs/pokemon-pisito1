@@ -1,0 +1,66 @@
+{
+  "0": {
+    "puntos": { "silueta": 9, "postura": 8.5, "tema": 9, "legibilidad": 9, "parentesco": 8.5 },
+    "nota": "Hábito raído y hocico largo con brasas flotantes; postura en tres cuartos y espalda coherente con la cola en hoz."
+  },
+  "1": {
+    "puntos": { "silueta": 9, "postura": 8.5, "tema": 9.5, "legibilidad": 9, "parentesco": 9 },
+    "nota": "Ojo abisal pálido y caserón torcido incrustado en el lomo; paleta verdosa de puerto inundado muy en tono Innsmouth."
+  },
+  "2": {
+    "puntos": { "silueta": 9, "postura": 8.5, "tema": 9, "legibilidad": 9, "parentesco": 9 },
+    "nota": "Sapo macizo con torre en ruinas de la que asoma un ojo dorado; incluso de espaldas devuelve la mirada."
+  },
+  "3": {
+    "puntos": { "silueta": 8.5, "postura": 8.5, "tema": 8.5, "legibilidad": 8.5, "parentesco": 8.5 },
+    "nota": "Agujas violáceas con fosforescencia enfermiza sobre cuerpo ocre; buena lectura a escala de combate."
+  },
+  "4": {
+    "puntos": { "silueta": 8.5, "postura": 9, "tema": 8.5, "legibilidad": 8, "parentesco": 8.5 },
+    "nota": "Tres cabezas pálidas en zancada y gualdrapa funeraria carmesí; espalda algo ancha pero dinámica."
+  },
+  "5": {
+    "puntos": { "silueta": 9.5, "postura": 9, "tema": 9.5, "legibilidad": 9.5, "parentesco": 9 },
+    "nota": "Máscara de pico óseo y plumaje morado desgarrado; referencia directa al cuervo de Poe con silueta de 5.ª generación."
+  },
+  "6": {
+    "puntos": { "silueta": 9, "postura": 9, "tema": 9, "legibilidad": 8.5, "parentesco": 9 },
+    "nota": "Salto arqueado con ojos extra a lo largo del flanco y aletas deshilachadas; equilibrio entre inquietante y clásico."
+  },
+  "7": {
+    "puntos": { "silueta": 8.5, "postura": 8, "tema": 9, "legibilidad": 8.5, "parentesco": 8.5 },
+    "nota": "Conchas apiladas con un ojo rojo asomando en la cúspide y brazos pálidos; aire abisal legible sin recargar."
+  },
+  "8": {
+    "puntos": { "silueta": 9, "postura": 8.5, "tema": 9, "legibilidad": 9, "parentesco": 9 },
+    "nota": "Caparazón agrietado con mandrágora pálida asomando; conserva la silueta reconocible del inicial con giro inquietante."
+  },
+  "9": {
+    "puntos": { "silueta": 9, "postura": 8.5, "tema": 9.5, "legibilidad": 9, "parentesco": 9 },
+    "nota": "Grieta en zigzag que parte tanto la torre como el caparazón al modo de la Casa Usher; gran presencia como evolución."
+  },
+  "10": {
+    "puntos": { "silueta": 9, "postura": 9, "tema": 9, "legibilidad": 9.5, "parentesco": 9 },
+    "nota": "Rostro calavérico pálido y llama de azufre en la cola; postura ágil y rostro muy legible incluso de noche."
+  },
+  "11": {
+    "puntos": { "silueta": 9.5, "postura": 9.5, "tema": 9.5, "legibilidad": 9.5, "parentesco": 9.5 },
+    "nota": "Élitros con marca de calavera inspirados en la esfinge de la muerte; la espalda con el caparazón calavérico destaca muchísimo."
+  },
+  "12": {
+    "puntos": { "silueta": 9, "postura": 8.5, "tema": 9.5, "legibilidad": 9.5, "parentesco": 9 },
+    "nota": "Redoma de vidrio en el vientre con un ojo suspendido en fluido; idea única, limpia y reconocible al primer vistazo."
+  },
+  "13": {
+    "puntos": { "silueta": 9.5, "postura": 9, "tema": 9.5, "legibilidad": 9.5, "parentesco": 9 },
+    "nota": "Sudario raído con soga al cuello y señuelo bioluminiscente abisal; combina luto gótico y silueta de evolución final."
+  },
+  "14": {
+    "puntos": { "silueta": 9, "postura": 8.5, "tema": 8.5, "legibilidad": 9, "parentesco": 8.5 },
+    "nota": "Columnas derruidas entre las jorobas y mirada vacía; encaja con el desierto de las dinastías de Ibn Jaldún."
+  },
+  "15": {
+    "puntos": { "silueta": 9.5, "postura": 9.5, "tema": 10, "legibilidad": 9.5, "parentesco": 9.5 },
+    "nota": "Astas pálidas, máscara hueca y manto carmesí y amarillo raído; cruce impecable entre la Muerte Roja y el Rey de Amarillo."
+  }
+}

@@ -1,0 +1,5 @@
+Deja aquí los sprites que queráis usar, en PNG con fondo transparente:
+  607.png        frente, mirando a la izquierda
+  607-back.png   espalda (opcional)
+El número es el de la Pokédex nacional. Después: npm run sprites
+Los que falten salen en el juego como una ficha con su nombre y su tipo.

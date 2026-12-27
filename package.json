@@ -1,0 +1,22 @@
+{
+  "name": "proyecto-pisito",
+  "version": "0.1.0",
+  "description": "Aventura de criaturas para Android y PC",
+  "scripts": {
+    "test": "node tests/play.cjs",
+    "android": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/build-android.ps1",
+    "pc": "node scripts/pack.cjs",
+    "sprites": "node scripts/sprites.cjs",
+    "sprites:traer": "node scripts/traer-sprites.cjs && node scripts/sprites.cjs",
+    "pokedex": "node scripts/pokedex.cjs",
+    "valorar": "node scripts/valorar.cjs",
+    "test:regiones": "node tests/regiones.cjs"
+  },
+  "type": "commonjs",
+  "devDependencies": {
+    "@fontsource/jersey-10": "^6.0.0",
+    "@napi-rs/canvas": "^1.2.1",
+    "playwright-core": "^1.66.1"
+  },
+  "private": true
+}
